@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI ABC Interactive Learning</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      height: 100vh;
+      margin: 0;
+      background: linear-gradient(to bottom, #f0f8ff, #d0f0ff);
+      font-family: 'Arial', sans-serif;
+      text-align: center;
+      user-select: none;
+      overflow: hidden;
+    }
+
+    #letter {
+      font-size: 10rem;
+      font-weight: bold;
+      color: #333;
+      margin: 0;
+      transition: all 0.5s ease-in-out;
+    }
+
+    #word {
+      font-size: 3rem;
+      color: #555;
+      margin-top: 10px;
+      transition: all 0.5s ease-in-out;
+    }
+
+    #icon {
+      width: 120px;
+      height: 120px;
+      margin-top: 20px;
+      transition: transform 0.5s ease-in-out;
+      display: none; /* hidden initially */
+    }
+
+    .highlight {
+      transform: scale(1.2);
+      color: #ff4500;
+    }
+
+    /* Stars animation */
+    .star {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background: gold;
+      border-radius: 50%;
+      animation: spin 5s linear infinite;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg) translateX(100px) rotate(0deg); }
+      100% { transform: rotate(360deg) translateX(100px) rotate(-360deg); }
+    }
+  </style>
+</head>
+<body>
+  <div id="stars-container"></div>
+  <h1 id="letter">Press a Key</h1>
+  <p id="word"></p>
+  <img id="icon" src="" alt="Icon" />
+
+  <script>
+    const abcWords = {
+      A: {word: "Automation", icon: "https://cdn-icons-png.flaticon.com/512/2919/2919601.png"},
+      B: {word: "Bot", icon: "https://cdn-icons-png.flaticon.com/512/1995/1995520.png"},
+      C: {word: "Computer Vision", icon: "https://cdn-icons-png.flaticon.com/512/2910/2910768.png"},
+      D: {word: "Data", icon: "https://cdn-icons-png.flaticon.com/512/3064/3064197.png"},
+      E: {word: "Emotion AI", icon: "https://cdn-icons-png.flaticon.com/512/1995/1995530.png"},
+      F: {word: "Face Recognition", icon: "https://cdn-icons-png.flaticon.com/512/2910/2910762.png"},
+      G: {word: "Generative AI", icon: "https://cdn-icons-png.flaticon.com/512/2910/2910755.png"},
+      H: {word: "Human + AI", icon: "https://cdn-icons-png.flaticon.com/512/2910/2910773.png"},
+      I: {word: "Input", icon: "https://cdn-icons-png.flaticon.com/512/2910/2910749.png"},
+      J: {word: "Job Automation", icon: "https://cdn-icons-png.flaticon.com/512/2910/2910760.png"},
+      K: {word: "Knowledge Base", icon: "https://cdn-icons-png.flaticon.com/512/2910/2910781.png"},
+      L: {word: "Learning", icon: "https://cdn-icons-png.flaticon.com/512/2910/2910776.png"},
+      M: {word: "Model", icon: "https://cdn-icons-png.flaticon.com/512/2910/2910770.png"},
+      N: {word: "Neural Network", icon: "https://cdn-icons-png.flaticon.com/512/2910/2910765.png"},
+      O: {word: "Output", icon: "https://cdn-icons-png.flaticon.com/512/2910/2910777.png"},
+      P: {word: "Prediction", icon: "https://cdn-icons-png.flaticon.com/512/2910/2910779.png"},
+      Q: {word: "Query", icon: "https://cdn-icons-png.flaticon.com/512/2910/2910783.png"},
+      R: {word: "Robot", icon: "https://cdn-icons-png.flaticon.com/512/2910/2910787.png"},
+      S: {word: "Speech Recognition", icon: "https://cdn-icons-png.flaticon.com/512/2910/2910789.png"},
+      T: {word: "Training", icon: "https://cdn-icons-png.flaticon.com/512/2910/2910791.png"},
+      U: {word: "Understanding", icon: "https://cdn-icons-png.flaticon.com/512/2910/2910793.png"},
+      V: {word: "Virtual Assistant", icon: "https://cdn-icons-png.flaticon.com/512/2910/2910795.png"},
+      W: {word: "Workflow", icon: "https://cdn-icons-png.flaticon.com/512/2910/2910797.png"},
+      X: {word: "eXperience", icon: "https://cdn-icons-png.flaticon.com/512/2910/2910799.png"},
+      Y: {word: "Your Data", icon: "https://cdn-icons-png.flaticon.com/512/2910/2910801.png"},
+      Z: {word: "Zero Error", icon: "https://cdn-icons-png.flaticon.com/512/2910/2910803.png"}
+    };
+
+    const letterEl = document.getElementById("letter");
+    const wordEl = document.getElementById("word");
+    const iconEl = document.getElementById("icon");
+    const colors = ["#ff6f61","#6b5b95","#88b04b","#f7cac9","#92a8d1","#ffb347","#6a2c70","#f67280","#c06c84","#355c7d"];
+
+    // Add stars
+    const starsContainer = document.getElementById("stars-container");
+    for(let i=0;i<15;i++){
+      let star = document.createElement("div");
+      star.classList.add("star");
+      star.style.top = Math.random()*100 + "%";
+      star.style.left = Math.random()*100 + "%";
+      star.style.width = star.style.height = Math.random()*10+5 + "px";
+      star.style.animationDuration = (Math.random()*5 + 3) + "s";
+      starsContainer.appendChild(star);
+    }
+
+    document.addEventListener("keydown", (event) => {
+      let key = event.key.toUpperCase();
+      if(abcWords[key]){
+        letterEl.textContent = key;
+        wordEl.textContent = abcWords[key].word;
+
+        iconEl.src = abcWords[key].icon;
+        iconEl.style.display = "block"; // show the icon
+        iconEl.style.transform = "scale(1.2)";
+
+        let randomColor = colors[Math.floor(Math.random()*colors.length)];
+        letterEl.style.color = randomColor;
+        wordEl.style.color = randomColor;
+        letterEl.classList.add("highlight");
+
+        setTimeout(()=>{
+          letterEl.classList.remove("highlight");
+          iconEl.style.transform = "scale(1)";
+        },400);
+      }
+    });
+  </script>
+</body>
+</html>
